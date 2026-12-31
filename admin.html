@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Gift • Owner Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-top: #3e0d24;
+      --bg-mid: #220613;
+      --bg-deep: #110309;
+      --gold: #e4c686;
+      --cream: #fbf4e9;
+      --card-bg: rgba(58, 12, 31, 0.56);
+      --border: rgba(228, 198, 134, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, var(--bg-top), var(--bg-mid) 55%, var(--bg-deep));
+      color: var(--cream);
+      font-family: "Tajawal", sans-serif;
+      padding: 28px 16px 60px;
+    }
+
+    .hidden-block { display: none !important; }
+
+    .center-login {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      place-items: center;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 26px 22px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-panel { max-width: 380px; text-align: center; }
+
+    .kicker {
+      margin: 0 0 6px;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+      font-family: "Amiri", Georgia, serif;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: rgba(251, 244, 233, 0.72);
+      line-height: 1.55;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .field span {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(228, 198, 134, 0.28);
+      background: rgba(16, 3, 9, 0.72);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--gold); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 24px;
+      background: linear-gradient(180deg, #ecd08b, #c8a252);
+      color: #2b1706;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(228, 198, 134, 0.4);
+      border-radius: 999px;
+      padding: 8px 15px;
+      background: transparent;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .users-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .user-card {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(18, 4, 10, 0.56);
+      border: 1px solid rgba(228, 198, 134, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .user-meta h3 {
+      margin: 0 0 4px;
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+
+    .user-meta p {
+      margin: 0;
+      font-size: 12.5px;
+      color: rgba(251, 244, 233, 0.68);
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .error-msg {
+      margin: 10px 0 0;
+      color: #f497a9;
+      font-size: 13px;
+    }
+
+    .toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(228, 198, 134, 0.14);
+      border: 1px solid rgba(228, 198, 134, 0.35);
+      color: var(--gold);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- OWNER LOGIN -->
+  <section id="loginView" class="center-login">
+    <div class="panel login-panel">
+      <p class="kicker" dir="ltr">OWNER STUDIO</p>
+      <h1>تسجيل دخول المالك</h1>
+      <p class="sub">اكتب باسورد المالك عشان تدير الأشخاص وتعمل لينك لكل شخص</p>
+      <form id="ownerLoginForm">
+        <div class="field">
+          <input id="ownerPassInput" type="password" placeholder="Owner password..." required />
+        </div>
+        <button class="btn-gold" style="width:100%" type="submit">دخول</button>
+      </form>
+      <p id="loginError" class="error-msg hidden-block">الباسورد غلط</p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <main id="dashboardView" class="panel hidden-block">
+    <div class="header-bar">
+      <div>
+        <p class="kicker" dir="ltr">2027 GIFT ADMIN</p>
+        <h1>الأشخاص (Users)</h1>
+      </div>
+      <button id="showAddBtn" class="btn-gold" type="button">+ إضافة شخص جديد</button>
+    </div>
+
+    <p class="sub">
+      كل شخص بيتعمله لينك خاص بيه بالاسم والباسورد والجواب والسؤال وجُمل زرار "لا".
+      (اعمل اللينكات من رابط GitHub/Netlify بعد ما ترفع الموقع عشان يتنسخ بالرابط المباشر).
+    </p>
+
+    <div id="usersList" class="users-list"></div>
+
+    <!-- ADD / EDIT PERSON FORM -->
+    <section id="personFormWrap" class="hidden-block" style="border-top:1px solid rgba(228,198,134,0.2); padding-top:20px;">
+      <h2 id="formHeading">إضافة شخص جديد</h2>
+      <form id="personForm">
+        <input type="hidden" id="editId" />
+
+        <div class="grid-2">
+          <label class="field">
+            <span>الاسم</span>
+            <input id="pName" type="text" placeholder="مثال: نور" required />
+          </label>
+          <label class="field">
+            <span>الباسورد للشخص (اختياري)</span>
+            <input id="pPass" type="text" placeholder="مثال: 1234 (سيبه فاضي لو بدون باسورد)" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>الجواب (كل سطر فقرة)</span>
+          <textarea id="pLetter" rows="5" placeholder="اكتب كلام الجواب هنا..." required></textarea>
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>التوقيع</span>
+            <input id="pSign" type="text" value="— عمر ♥" />
+          </label>
+          <label class="field">
+            <span>السؤال (سيبه فاضي لو مش عايز سؤال)</span>
+            <input id="pQuestion" type="text" value="نكمّل 2027 سوا؟" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>نص زرار الموافقة</span>
+            <input id="pYes" type="text" value="أكيد" />
+          </label>
+          <label class="field">
+            <span>نص زرار الرفض في البداية</span>
+            <input id="pNoInit" type="text" value="هفكر" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>بدائل زرار "لا" لما يهرب (كل جملة في سطر)</span>
+          <textarea id="pNoDodges" rows="4">مفيش تفكير في الموضوع ده 😄
+عشان خاطري 🥺
+يلا بقى دوسي أكيد!
+عمر هيزعل كده 😢</textarea>
+        </label>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn-gold" type="submit">حفظ وإنشاء اللينك</button>
+          <button id="cancelFormBtn" class="btn-outline" type="button">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="toastBox" class="toast hidden-block"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
