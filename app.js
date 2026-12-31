@@ -39,8 +39,9 @@
     if (Array.isArray(customPerson.noDodges) && customPerson.noDodges.length) {
       cfg.noDodges = customPerson.noDodges;
     }
-    cfg.yesCelebrationTitle = `أحلى بداية لـ 2027 سوا ♥`;
-    cfg.yesCelebrationNote = `كل سنة وإنت طيب يا ${personName}، ويارب السنة الجديدة كلها فرحة.`;
+    cfg.yesCelebrationTitle = customPerson.yesCelebrationTitle || "أحلى بداية لـ 2027 سوا ♥";
+    cfg.yesCelebrationNote =
+      customPerson.yesCelebrationNote || `كل سنة وإنت طيب يا ${personName}، ويارب السنة الجديدة كلها فرحة.`;
   }
 
   const canvas = document.getElementById("skyCanvas");

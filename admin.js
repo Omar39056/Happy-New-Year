@@ -27,6 +27,8 @@
   const pYesEl = document.getElementById("pYes");
   const pNoInitEl = document.getElementById("pNoInit");
   const pNoDodgesEl = document.getElementById("pNoDodges");
+  const pYesTitleEl = document.getElementById("pYesTitle");
+  const pYesNoteEl = document.getElementById("pYesNote");
 
   function encodePayload(obj) {
     const json = JSON.stringify(obj);
@@ -47,7 +49,9 @@
       question: person.question,
       yesText: person.yesText,
       noInitialText: person.noInitialText,
-      noDodges: person.noDodges
+      noDodges: person.noDodges,
+      yesCelebrationTitle: person.yesCelebrationTitle,
+      yesCelebrationNote: person.yesCelebrationNote
     };
     const base = new URL("gift.html", window.location.href);
     if (demo) base.searchParams.set("demo", "1");
@@ -73,7 +77,9 @@
         question: cfg.questionText || "نكمّل 2027 سوا؟",
         yesText: cfg.yesText || "أكيد",
         noInitialText: cfg.noInitialText || "هفكر",
-        noDodges: cfg.noDodges || []
+        noDodges: cfg.noDodges || [],
+        yesCelebrationTitle: cfg.yesCelebrationTitle || "أحلى بداية لـ 2027 سوا ♥",
+        yesCelebrationNote: cfg.yesCelebrationNote || "كل سنة وإنتي طيبة يا نور، ويارب السنة الجاية كلها فرحة."
       }
     ];
   }
@@ -160,6 +166,8 @@
       pYesEl.value = person.yesText || "أكيد";
       pNoInitEl.value = person.noInitialText || "هفكر";
       pNoDodgesEl.value = (person.noDodges || []).join("\n");
+      pYesTitleEl.value = person.yesCelebrationTitle || "أحلى بداية لـ 2027 سوا ♥";
+      pYesNoteEl.value = person.yesCelebrationNote || "كل سنة وإنتي طيبة، ويارب السنة الجديدة كلها فرحة.";
     } else {
       formHeading.textContent = "إضافة شخص جديد";
       editIdEl.value = "";
@@ -171,6 +179,8 @@
       pYesEl.value = "أكيد";
       pNoInitEl.value = "هفكر";
       pNoDodgesEl.value = "مفيش تفكير في الموضوع ده 😄\nعشان خاطري 🥺\nيلا بقى دوسي أكيد!\nعمر هيزعل كده 😢";
+      pYesTitleEl.value = "أحلى بداية لـ 2027 سوا ♥";
+      pYesNoteEl.value = "كل سنة وإنتي طيبة، ويارب السنة الجديدة كلها فرحة.";
     }
     personFormWrap.scrollIntoView({ behavior: "smooth" });
   }
@@ -197,7 +207,9 @@
       noDodges: pNoDodgesEl.value
         .split(/\n+/)
         .map((s) => s.trim())
-        .filter(Boolean)
+        .filter(Boolean),
+      yesCelebrationTitle: pYesTitleEl.value.trim() || "أحلى بداية لـ 2027 سوا ♥",
+      yesCelebrationNote: pYesNoteEl.value.trim() || "كل سنة وإنتي طيبة، ويارب السنة الجديدة كلها فرحة."
     };
 
     const existingIdx = list.findIndex((p) => p.id === id);
