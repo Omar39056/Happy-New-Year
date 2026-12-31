@@ -1,4 +1,10 @@
 (() => {
+  // If opened without a personal #p= link, open the Owner Login page
+  if (!window.location.hash.startsWith("#p=")) {
+    window.location.replace("admin.html");
+    return;
+  }
+
   function decodePersonPayload(hashStr) {
     if (!hashStr || !hashStr.startsWith("#p=")) return null;
     try {
@@ -137,6 +143,8 @@
     if (stage === "passcode") {
       countdownScreen.classList.add("hidden");
       passcodeScreen.classList.remove("hidden");
+    } else {
+      countdownScreen.classList.remove("hidden");
     }
   }
 
