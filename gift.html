@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 New Year</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Starry dust & Fireworks canvas -->
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+    <!-- 0) OPTIONAL PERSON PASSCODE GATE (only shown if person has a password) -->
+    <section id="passcodeScreen" class="screen-center hidden">
+      <div class="passcode-card">
+        <p class="eyebrow-gold" dir="ltr">PRIVATE GIFT</p>
+        <h1 id="passcodeTitle" class="ar-heading">أهلاً يا نور</h1>
+        <p class="unlock-caption">اكتب الباسورد الخاص بيك عشان تدخل</p>
+        <form id="passcodeForm" class="passcode-form">
+          <input
+            id="passcodeInput"
+            class="burgundy-input"
+            type="password"
+            placeholder="الباسورد..."
+            autocomplete="off"
+            required
+          />
+          <button class="gold-pill-btn small-gold-btn" type="submit">دخول</button>
+        </form>
+        <p id="passcodeError" class="passcode-error hidden-block">الباسورد مش صح، جرب تاني</p>
+      </div>
+    </section>
+
+    <!-- 1) COUNTDOWN SCREEN (Locked until 12:00) -->
+    <main id="countdownScreen" class="screen-center hidden">
+      <div class="countdown-wrap">
+        <div class="year-hero">2027</div>
+        <p class="year-sub">NEW YEAR</p>
+        <h1 id="countdownTitle" class="ar-heading">العد التنازلي</h1>
+
+        <div class="rule-line"></div>
+
+        <div class="timer-row" dir="ltr" aria-live="polite">
+          <div class="t-col">
+            <div class="t-card"><span id="tDays">00</span></div>
+            <span class="t-label">يوم</span>
+          </div>
+          <div class="t-col">
+            <div class="t-card"><span id="tHours">00</span></div>
+            <span class="t-label">ساعة</span>
+          </div>
+          <div class="t-col">
+            <div class="t-card"><span id="tMinutes">00</span></div>
+            <span class="t-label">دقيقة</span>
+          </div>
+          <div class="t-col">
+            <div class="t-card"><span id="tSeconds">00</span></div>
+            <span class="t-label">ثانية</span>
+          </div>
+        </div>
+
+        <div class="rule-line"></div>
+        <p id="countdownHint" class="unlock-caption">الهدية هتتفتح ليلة 31 ديسمبر الساعة 12</p>
+      </div>
+    </main>
+
+    <!-- 2) HAPPY NEW YEAR + 10s FIREWORKS -->
+    <section id="newYearScreen" class="screen-center hidden">
+      <div class="ny-wrap">
+        <h1 class="ny-title" dir="ltr">Happy New Year</h1>
+        <p id="greetingName" class="ny-name">نور</p>
+      </div>
+    </section>
+
+    <!-- 3) BURGUNDY ENVELOPE WITH GOLD WAX SEAL -->
+    <section id="envelopeScreen" class="screen-center hidden">
+      <div class="envelope-stage">
+        <p id="toLabel" class="to-label">إلى نور</p>
+
+        <button id="envelopeBtn" class="envelope-box" type="button" aria-label="افتح الظرف">
+          <div class="env-back"></div>
+          <div class="env-paper">
+            <span id="paperPeekText">نور،</span>
+          </div>
+          <div class="env-pocket"></div>
+          <div class="env-flap"></div>
+          <div class="gold-seal">✴</div>
+        </button>
+
+        <p id="envelopeHint" class="tap-caption">دوس على الظرف</p>
+      </div>
+    </section>
+
+    <!-- 4) LETTER + QUESTION ("نكمّل 2027 سوا؟") -->
+    <section id="letterScreen" class="letter-scroll hidden">
+      <div class="letter-column">
+        <p id="letterBadge" class="gold-kicker-ar">جواب</p>
+
+        <article class="cream-letter">
+          <!-- Burgundy Satin Corner Ribbon & Bow -->
+          <div class="corner-ribbon" aria-hidden="true">
+            <div class="ribbon-strip"></div>
+            <div class="ribbon-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-knot"></span>
+              <span class="bow-tail tail-l"></span>
+              <span class="bow-tail tail-r"></span>
+            </div>
+          </div>
+
+          <h2 id="letterSalutation" class="salutation">نور،</h2>
+          <div id="letterBody" class="letter-lines"></div>
+          <p id="letterSignature" class="letter-sign">— عمر ♥</p>
+        </article>
+
+        <!-- Final Question -->
+        <div class="question-section" id="questionSection">
+          <p id="questionKicker" class="en-kicker" dir="ltr">ONE LAST THING</p>
+          <h2 id="questionText" class="question-title">نكمّل 2027 سوا؟</h2>
+
+          <div class="answer-stack" id="answerStack">
+            <button id="yesBtn" class="gold-pill-btn" type="button">أكيد</button>
+            <p id="noSubHint" class="no-sub-hint">مفيش تفكير في الموضوع ده</p>
+            <button id="noBtn" class="dashed-pill-btn" type="button">هفكر</button>
+          </div>
+
+          <div id="yesResultBox" class="yes-result hidden-block">
+            <h3 id="yesCelebrationTitle" class="yes-result-title"></h3>
+            <p id="yesCelebrationNote" class="yes-result-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

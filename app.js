@@ -1,7 +1,7 @@
 (() => {
   // If opened without a personal #p= link, open the Owner Login page
   if (!window.location.hash.startsWith("#p=")) {
-    window.location.replace("admin.html");
+    window.location.replace("index.html");
     return;
   }
 

@@ -49,7 +49,7 @@
       noInitialText: person.noInitialText,
       noDodges: person.noDodges
     };
-    const base = new URL("index.html", window.location.href);
+    const base = new URL("gift.html", window.location.href);
     if (demo) base.searchParams.set("demo", "1");
     base.hash = `p=${encodePayload(payload)}`;
     return base.toString();
